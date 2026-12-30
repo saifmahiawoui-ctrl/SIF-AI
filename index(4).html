@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<title>SIF AI | رفيقك الذكي نحو عالم بلا حواجز</title>
+<style>
+:root{color-scheme:dark;--bg:#071225;--panel:#101f39;--line:#304365;--text:#f5f8ff;--muted:#c0cbe0;--accent:#77a0ff;--accent2:#55d7df}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0,#193568 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+button,textarea{font:inherit}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #ffdf70;outline-offset:4px}
+.skip{position:absolute;top:-100px;right:12px;background:#fff;color:#000;padding:10px;z-index:5}.skip:focus{top:10px}
+header{padding:20px 5vw;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#061326;display:grid;place-items:center;font-weight:900;font-size:25px}
+h1{font-size:22px;margin:0}.tag{margin:0;color:var(--muted);font-size:13px}
+main{width:min(760px,92%);margin:38px auto 60px}
+.intro{text-align:center;margin-bottom:28px}.intro h2{font-size:clamp(25px,5vw,38px);margin:8px 0}.intro p{color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,#132544,#0d1a31);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0004}
+.status{color:#b7c8e8;font-size:13px;margin:0 0 16px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+button{border:1px solid #49638c;background:#1a3156;color:#fff;border-radius:13px;padding:13px 15px;cursor:pointer;font-weight:bold}
+button:hover{background:#254574}
+.primary{background:linear-gradient(120deg,#86a5ff,#56d9e1);color:#071225;border:0}
+.voice{min-height:58px;font-size:17px}
+textarea{width:100%;min-height:112px;resize:vertical;border:1px solid #49638c;border-radius:14px;background:#08162b;color:#fff;padding:14px;line-height:1.8}
+textarea::placeholder{color:#aab8d1}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.row button{flex:1}
+.reply{margin-top:20px;padding:16px;border-radius:14px;background:#08162b;border:1px solid var(--line);min-height:58px}
+.reply h3{font-size:16px;margin:0 0 8px}.reply p{margin:0;white-space:pre-wrap}
+.note{font-size:12px;color:var(--muted);margin:16px 0 0}
+footer{text-align:center;color:#9cabc5;font-size:12px;padding:0 15px 30px}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}.actions{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى الرئيسي</a>
+<header>
+ <div class="brand" aria-label="SIF AI، BY SIF">
+  <div class="logo" aria-hidden="true">S</div>
+  <div><h1>SIF AI</h1><p class="tag">BY SIF · مساعد للمكفوفين</p></div>
+ </div>
+ <p class="tag">رفيقك الذكي نحو عالم بلا حواجز</p>
+</header>
+<main id="main">
+ <section class="intro" aria-labelledby="welcome">
+  <div aria-hidden="true">✧</div>
+  <h2 id="welcome">مرحباً بك في <span style="color:#8eb1ff">SIF AI</span></h2>
+  <p>تحدث أو اكتب، وسنساعدك خطوة بخطوة.</p>
+ </section>
+ <section class="panel" aria-label="منطقة المساعد الصوتي">
+  <p class="status" id="status" role="status" aria-live="polite">المساعد الصوتي جاهز للتجربة.</p>
+  <div class="actions">
+   <button class="primary voice" id="startVoice" type="button">🎙️ ابدأ التحدث</button>
+   <button class="voice" id="readWelcome" type="button">🔊 اقرأ الترحيب</button>
+  </div>
+  <label for="question">اكتب سؤالك هنا</label>
+  <textarea id="question" placeholder="اكتب ما تريد أن تسأل عنه..."></textarea>
+  <div class="row">
+   <button class="primary" id="send" type="button">إرسال السؤال</button>
+   <button id="stopVoice" type="button">إيقاف الصوت</button>
+  </div>
+  <section class="reply" aria-live="polite" aria-atomic="true">
+   <h3>رد SIF AI</h3>
+   <p id="answer">لم يتم ربط محرك الذكاء الاصطناعي بعد. هذه هي الواجهة الأولية، وسنضيف الاتصال الآمن في الخطوة التالية.</p>
+  </section>
+  <p class="note">ملاحظة: قد يتطلب الإدخال الصوتي متصفحاً يدعم التعرف على الكلام، وقد تختلف إتاحته حسب الجهاز والمتصفح.</p>
+ </section>
+</main>
+<footer>SIF AI · BY SIF — رفيقك الذكي نحو عالم بلا حواجز</footer>
+<script>
+const statusEl=document.getElementById('status');
+const question=document.getElementById('question');
+const answer=document.getElementById('answer');
+function speak(text){
+ if(!('speechSynthesis' in window)){statusEl.textContent='ميزة القراءة الصوتية غير مدعومة في هذا المتصفح.';return;}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='ar-SA';utterance.rate=0.95;
+ window.speechSynthesis.speak(utterance);
+}
+document.getElementById('readWelcome').addEventListener('click',()=>speak('مرحباً بك في سيف إيه آي، رفيقك الذكي نحو عالم بلا حواجز. يمكنك كتابة سؤالك أو الضغط على زر ابدأ التحدث.'));
+document.getElementById('stopVoice').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();statusEl.textContent='تم إيقاف القراءة الصوتية.';});
+let recognition=null;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+document.getElementById('startVoice').addEventListener('click',()=>{
+ if(!SpeechRecognition){statusEl.textContent='التعرف على الكلام غير متاح في هذا المتصفح. يمكنك كتابة سؤالك بدلاً من ذلك.';speak(statusEl.textContent);return;}
+ recognition=new SpeechRecognition();recognition.lang='ar-DZ';recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>statusEl.textContent='أنا أستمع إليك الآن. تفضل بالكلام.';
+ recognition.onresult=e=>{question.value=e.results[0][0].transcript;statusEl.textContent='تم تحويل كلامك إلى نص. راجعه ثم اضغط إرسال السؤال.';};
+ recognition.onerror=()=>statusEl.textContent='تعذر استخدام الميكروفون. تحقق من إذن الميكروفون وحاول مجدداً.';
+ recognition.onend=()=>{if(statusEl.textContent.includes('أستمع'))statusEl.textContent='انتهى الاستماع.';};
+ try{recognition.start();}catch(e){statusEl.textContent='تعذر بدء الاستماع. حاول مرة أخرى.';}
+});
+document.getElementById('send').addEventListener('click',()=>{
+ const value=question.value.trim();
+ if(!value){statusEl.textContent='اكتب سؤالك أو استخدم زر التحدث أولاً.';speak(statusEl.textContent);return;}
+ answer.textContent='استلمت الواجهة سؤالك: '+value+' — لم يتم ربط محرك الذكاء الاصطناعي بعد.';
+ statusEl.textContent='تم تسجيل السؤال في الواجهة التجريبية. الربط الذكي سيأتي في الخطوة التالية.';
+ speak(answer.textContent);
+});
+</script>
+</body>
+</html>
